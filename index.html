@@ -56,6 +56,7 @@ section{scroll-margin-top:76px}
 .nav a{text-decoration:none;color:var(--body);padding:.3em 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease),color .2s}
 .nav a:hover{color:var(--ink);background-size:100% 2px}
 .top .btn{padding:.5em 1.1em;font-size:13.5px;letter-spacing:.14em;text-indent:.14em;box-shadow:none}
+.menu-btn,.nav .nav-ig{display:none}
 
 /* HERO */
 .hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(64px,7vw,96px)}
@@ -142,8 +143,19 @@ section{scroll-margin-top:76px}
 /* 介紹 */
 .intro .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:start}
 .intro figure{position:relative}
-.intro figure img{border-radius:28px 28px 28px 160px;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 60%;width:100%;box-shadow:0 26px 44px -26px rgba(68,44,27,.45)}
-.intro figcaption{position:absolute;right:18px;bottom:-16px;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:.45em 1.1em;border-radius:999px;letter-spacing:.06em;box-shadow:0 0 0 1.5px var(--gold),0 8px 16px -8px rgba(68,44,27,.5)}
+/* 合照相簿：同一個相框裡左右切換，不多佔版面 */
+.album-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px 28px 28px 160px;aspect-ratio:1/1;box-shadow:0 26px 44px -26px rgba(68,44,27,.45);background:var(--dun-soft)}
+.album-track::-webkit-scrollbar{display:none}
+.album-track:focus-visible{outline:2px solid var(--kaki);outline-offset:3px}
+.album-track img{flex:0 0 100%;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 60%;scroll-snap-align:start;scroll-snap-stop:always}
+.album-ui{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:14px}
+.album-ui button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);background:var(--cream);color:var(--kaki-deep);cursor:pointer;display:grid;place-items:center;font-size:16px;transition:background .25s,opacity .25s}
+.album-ui button:first-child .icon{transform:scaleX(-1)}
+.album-ui button:hover{background:#fff}
+.album-ui button:disabled{opacity:.4;cursor:default}
+.album-dots{display:flex;gap:7px}
+.album-dots i{width:7px;height:7px;border-radius:50%;background:var(--dun);transition:background .3s,width .3s var(--ease)}
+.album-dots i.on{background:var(--kaki);width:20px;border-radius:999px}
 .benefits{list-style:none;margin-top:1.8em;border-top:1.5px solid var(--gold)}
 .benefits li{display:grid;grid-template-columns:6.2em 1fr;gap:1em;padding:1em 0;border-bottom:1px solid var(--dun);align-items:baseline}
 .benefits h3{font-size:19px;font-weight:700;color:var(--kaki-deep)}
@@ -192,10 +204,23 @@ section{scroll-margin-top:76px}
 .roles li{padding:.25em 1em;border-radius:999px;background:var(--cream);color:var(--kaki-deep);font-weight:700;font-size:14.5px}
 .teacher p+p{margin-top:.9em}
 .teacher p{max-width:36em}
+.bio summary{list-style:none;display:inline-flex;align-items:center;gap:.5em;margin-top:.9em;padding:.55em 0;border-bottom:1px solid var(--gold);color:var(--ink);font-weight:500;font-size:15px;letter-spacing:.12em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bio summary::-webkit-details-marker{display:none}
+.bio summary::after{content:"＋";color:var(--kaki-deep)}
+.bio summary:hover{color:var(--kaki-deep);border-color:var(--kaki)}
+.bio[open] summary{display:none}
+.bio[open] p:first-of-type{margin-top:.9em}
 /* Level 3 之後：只列主題的進程表 */
 .path{margin-top:clamp(36px,4.5vw,60px);max-width:820px}
-.path h3{font-size:22px;font-weight:700}
-.path ol{list-style:none;margin-top:1em;border-bottom:1.5px solid var(--gold)}
+.path{border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold)}
+.path summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:1.05em 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.path summary::-webkit-details-marker{display:none}
+.path summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);background:linear-gradient(var(--kaki),var(--kaki)) center/12px 1.5px no-repeat,linear-gradient(var(--kaki),var(--kaki)) center/1.5px 12px no-repeat;transition:transform .35s var(--ease),background-color .25s}
+.path[open] summary::after{transform:rotate(45deg);background-color:var(--gold-soft)}
+.path h3{font-size:19px;font-weight:700}
+.path summary:hover h3{color:var(--kaki-deep)}
+.path ol{list-style:none}
+.path li:last-child{padding-bottom:1.1em}
 .path li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:0 1em;align-items:baseline;padding:.85em 0;border-top:1.5px solid var(--gold)}
 .path small{font-family:var(--latin);font-style:italic;font-size:20px;color:var(--kaki-deep);line-height:1.3;white-space:nowrap}
 .path span{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:17.5px;line-height:1.6}
@@ -204,13 +229,13 @@ section{scroll-margin-top:76px}
 .path .soon span{font-family:var(--sans);font-weight:400;font-size:15.5px;letter-spacing:.14em}
 
 /* 學員回饋：橫向滑動的截圖 */
-.voices{background:var(--cream);overflow:hidden;position:relative}
+.voices{background:var(--gold-soft);overflow:hidden;position:relative}
 .voices-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .voices-nav{display:flex;gap:10px;position:absolute;top:calc(clamp(60px,7.5vw,104px) + 12px);right:max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)))}
-.voices-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:none;color:var(--kaki-deep);cursor:pointer;display:grid;place-items:center;font-size:17px;transition:background .25s,opacity .25s}
+.voices-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:var(--cream);color:var(--kaki-deep);cursor:pointer;display:grid;place-items:center;font-size:17px;transition:background .25s,opacity .25s}
 .voices-nav button:first-child .icon{transform:scaleX(-1)}
-.voices-nav button:hover{background:var(--gold-soft)}
-.voices-nav button:disabled{opacity:.35;cursor:default;background:none}
+.voices-nav button:hover{background:#fff}
+.voices-nav button:disabled{opacity:.4;cursor:default;background:var(--cream)}
 .shots{--h:clamp(400px,62vh,540px);--edge:max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)));list-style:none;display:flex;gap:16px;margin-top:2.2em;padding:6px var(--edge) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
 .shots:focus-visible{outline:2px solid var(--kaki);outline-offset:-2px}
@@ -282,14 +307,40 @@ section{scroll-margin-top:76px}
 /* 手機底部固定列 */
 .dock{display:none}
 
+/* 右下角的 IG 鈕：白色圖示配降飽和的漸層（紫→玫瑰→柿→金），認得出是 IG，又不跟柿色的報名鈕搶 */
+.fab{position:fixed;right:24px;bottom:24px;z-index:55;height:64px;padding:0 24px 0 14px;border-radius:999px;display:flex;align-items:center;gap:10px;background:linear-gradient(35deg,#D9A14A 0%,#C8623A 34%,#B24A62 62%,#7A4E86 100%);color:#fff;text-decoration:none;box-shadow:0 14px 26px -12px rgba(68,44,27,.6);transition:transform .35s var(--ease),bottom .5s var(--ease),filter .25s}
+.fab:hover{transform:translateY(-3px);filter:brightness(1.07)}
+.fab .icon{width:38px;height:38px;stroke-width:2.1}
+.fab span{font-weight:700;font-size:16px;letter-spacing:.12em;white-space:nowrap}
+
 footer{background:var(--ground);padding:48px 0 40px;font-size:14px;color:var(--sub);text-align:center}
 footer .f-brand{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ink)}
-footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 1.6em;margin:1.2em 0}
+footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 1.6em;margin:1em 0 .2em}
+/* 兩個 IG 是同一組：左右並排的兩塊，各自是小標籤在上、帳號在下 */
+footer .f-ig{display:flex;justify-content:center;gap:0 clamp(22px,7vw,40px);margin:.1em 0 1.2em}
+footer .f-ig a{display:block;padding:.3em 0;text-decoration:none;color:var(--ink)}
+footer .f-ig small{display:block;font-size:12.5px;color:var(--sub);letter-spacing:.1em;line-height:1.5}
+footer .f-ig span{font-size:14.5px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
 footer .f-links a{color:var(--ink);text-underline-offset:4px}
 footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
 
 @media (max-width:900px){
-  .nav{display:none}
+  /* 手機：頂列右邊是「目錄」，點開從頂列往下展開段落清單，點了就捲到那一段 */
+  .top .btn{display:none}
+  .menu-btn{display:inline-flex;align-items:center;gap:.45em;height:40px;padding:0 1em 0 .85em;border-radius:999px;border:1.5px solid var(--gold);background:var(--cream);color:var(--ink);font:700 14.5px/1 var(--sans);letter-spacing:.12em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .menu-btn .icon{width:18px;height:18px;color:var(--kaki-deep);transition:transform .35s var(--ease)}
+  .top.open .menu-btn{background:var(--gold-soft)}
+  .top.open .menu-btn .icon{transform:rotate(90deg)}
+  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:4px var(--pad) 10px;background:var(--cream);border-bottom:1px solid rgba(204,158,76,.5);box-shadow:0 26px 30px -22px rgba(68,44,27,.55);font-size:17px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--ease),visibility 0s .35s}
+  .top.open .nav{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .35s var(--ease)}
+  .nav a{padding:.85em 0;font-family:var(--serif);font-weight:700;color:var(--ink);background:none;border-bottom:1px solid var(--dun)}
+  .nav a:last-child{border-bottom:0}
+  .nav a:active{color:var(--kaki-deep)}
+  /* 目錄最後一列：IG 入口（手機不放浮動按鈕，免得底部疊兩排） */
+  .nav .nav-ig{display:flex;align-items:center;gap:.65em;font-family:var(--sans);font-size:15.5px;letter-spacing:.08em}
+  .nav-ig i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(35deg,#D9A14A 0%,#C8623A 34%,#B24A62 62%,#7A4E86 100%)}
+  .nav-ig i .icon{width:19px;height:19px;stroke-width:2.1}
+  .nav-ig .out{margin-left:auto;color:var(--kaki-deep);width:18px;height:18px}
   .top .wrap{justify-content:space-between;height:60px}
   .brand{font-size:15.5px}
   .hero .wrap,.pain .wrap,.intro .wrap,.video .wrap,.teacher .wrap{grid-template-columns:1fr}
@@ -314,17 +365,23 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
   .tabs button[aria-selected="true"]{background:var(--kaki);color:#fff}
   .levels[data-show="1"] .l2,.levels[data-show="2"] .l1{display:none}
   .level{border-radius:110px 110px 24px 24px}
-    .intro figure{order:-1}
+  /* 手機：先標題和引言，再照片，最後四個重點 */
+  .intro .wrap{gap:0}
+  /* 關於老師也一樣：標題先出現，再照片，然後標籤和介紹 */
+  .teacher .wrap{gap:0}
+  .teacher .wrap>div{display:contents}
+  .teacher .sec-title{order:1}.teacher .portrait{order:2;margin:2em 0 1.6em}.teacher .roles{order:3}.teacher .wrap>div>p{order:4}.teacher .bio{order:5}
+  .intro .wrap>div{display:contents}
+  .intro .sec-title{order:1}.intro .sec-lead{order:2}.intro figure{order:3;margin-top:1.8em}.intro .benefits{order:4;margin-top:1.4em}
   .voices-nav{top:auto;right:0;left:0;bottom:56px;justify-content:center;gap:14px}
   .voices-nav button{width:48px;height:48px;background:var(--cream)}
   .shots{--h:clamp(380px,58vh,470px);gap:12px;padding-bottom:92px}
   .ticket{grid-template-columns:1fr;-webkit-mask:none;mask:none}
   .t-stub{background:none;border-top:2px dashed var(--dun)}
-  .top{transition:transform .5s var(--ease),opacity .3s}
-  .top.gone{transform:translateY(-105%);opacity:0;pointer-events:none}
   footer{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
   .dock{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:rgba(255,251,244,.95);backdrop-filter:blur(8px);padding:7px;border-radius:999px;box-shadow:0 16px 30px -12px rgba(68,44,27,.6),0 0 0 1px rgba(204,158,76,.5);transition:transform .5s var(--ease),opacity .3s}
   .dock.hide{transform:translateY(150%);opacity:0;pointer-events:none}
+  .fab{display:none}
   .dock a{display:flex;align-items:center;justify-content:center;gap:.4em;height:48px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15.5px;color:var(--ink)}
   .dock a.go{background:var(--kaki);color:#fff;font-weight:500;letter-spacing:.2em;text-indent:.2em;box-shadow:0 1px 0 rgba(255,255,255,.22) inset}
 }
@@ -356,6 +413,7 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.3" cy="6.7" r="1.05" fill="currentColor" stroke="none"/></symbol>
   <symbol id="playi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5.2-3.2z"/></symbol>
   <symbol id="leaf" viewBox="0 0 24 24"><path d="M20.5 3.5C11 3 4.5 7.5 4.6 15.2c0 1.3.3 2.5.8 3.5L3 21.2l.9.9 2.5-2.4c1 .5 2.2.8 3.4.8 7.700 0 11.200-7.300 10.700-17zM8 17.300l-.9-.9C10 12.500 13 9.800 17 7.600l.5.900C13.800 10.600 10.800 13.300 8 17.300z"/></symbol>
 </svg>
@@ -363,15 +421,17 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><svg class="leaf"><use href="#leaf"/></svg>妃妃老師的呼吸精緻專班</a>
-    <nav class="nav" aria-label="頁面段落">
+    <nav class="nav" id="toc" aria-label="頁面段落">
       <a href="#about">不只是深呼吸</a>
       <a href="#course">課程大綱</a>
+      <a href="#voices">學員回饋</a>
       <a href="#video">免費分享課</a>
       <a href="#teacher">關於老師</a>
-      <a href="#voices">學員回饋</a>
       <a href="#faq">常見問題</a>
+      <a class="nav-ig" href="https://www.instagram.com/fifi_yogamomy_tw" target="_blank" rel="noopener"><i><svg class="icon"><use href="#ig"/></svg></i>看看我的 IG<svg class="icon out" viewBox="0 0 24 24"><path d="M8 16l8-8M9 8h7v7"/></svg></a>
     </nav>
     <a class="btn" href="#enroll">立即報名</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="toc"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目錄</button>
   </div>
 </header>
 
@@ -424,9 +484,17 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
 
   <section class="sec intro" id="about">
     <div class="wrap">
-      <figure>
-        <img src="images/class-group.jpg" alt="妃妃老師與學員課後合照，老師手上拿著骨盆模型" width="1706" height="960">
-        <figcaption>課後合照・手上是上課用的骨盆模型</figcaption>
+      <figure class="album" aria-label="課後合照，共 3 張">
+        <div class="album-track" tabindex="0">
+          <img src="images/class-group.jpg" alt="妃妃老師與學員課後合照，老師手上拿著骨盆模型" width="1706" height="960">
+          <img src="images/class-photo-1.jpg" alt="另一班學員的課後合照，妃妃老師在中間拿著骨盆模型" width="1400" height="1050" loading="lazy" style="object-position:50% 50%">
+          <img src="images/class-photo-2.jpg" alt="一整班學員在教室裡的課後大合照" width="1400" height="1050" loading="lazy" style="object-position:56% 50%">
+        </div>
+        <div class="album-ui">
+          <button type="button" data-dir="-1" aria-label="上一張合照"><svg class="icon"><use href="#arrow"/></svg></button>
+          <span class="album-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+          <button type="button" data-dir="1" aria-label="下一張合照"><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
       </figure>
       <div>
         <h2 class="sec-title">這不是深呼吸而已，<br>是把身體調回來</h2>
@@ -474,8 +542,8 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
           </ol>
         </div>
       </div>
-      <div class="path">
-        <h3>打好基礎之後，繼續往上堆疊</h3>
+      <details class="path">
+        <summary><h3>看 Level 3–7 後續階段</h3></summary>
         <ol>
           <li><small>Level 3</small><span>骨盆帶 I<i>／</i>Level 1–3 整合</span></li>
           <li><small>Level 4</small><span>橫膈節律<i>／</i>深前線支撐提拉</span></li>
@@ -483,7 +551,33 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
           <li class="soon"><small>Level 6</small><span>敬請期待</span></li>
           <li class="soon"><small>Level 7</small><span>敬請期待</span></li>
         </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec voices" id="voices">
+    <div class="wrap">
+      <div class="voices-head">
+        <div>
+          <h2 class="sec-title">上過課的人怎麼說</h2>
+          <p class="sec-lead">學員、教練與同行傳來的訊息，原封不動放在這裡。</p>
+        </div>
       </div>
+    </div>
+    <ul class="shots" tabindex="0" aria-label="學員回饋截圖，可左右滑動">
+          <li><button type="button" aria-label="放大看第 1 張回饋"><img src="images/feedback-01.jpg" alt="物理治療師 Tarek 教練在 IG 限動分享：妃妃教練的想法跟知識讓我很敬佩，想一起報名她明年的課程" width="865" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 2 張回饋"><img src="images/feedback-02.jpg" alt="撒冷教練的 LINE 訊息：每天暖身都練老師教的，這次生理期不太痛，也沒有那麼腰痠" width="752" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 3 張回饋"><img src="images/feedback-03.jpg" alt="IG 限動：陳醫師課後問「妳這套呼吸到底去國外哪裡學的？」，學員留言「真的不虛此行」" width="807" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 4 張回饋"><img src="images/feedback-04.jpg" alt="Ben 教練在 IG 分享自己上課前後的側面體態對照圖" width="808" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 5 張回饋"><img src="images/feedback-05.jpg" alt="Ben 的 LINE 訊息：有位呼吸治療師背景的學生對老師的呼吸系統有興趣，稱讚系統很讚" width="1180" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 6 張回饋"><img src="images/feedback-06.jpg" alt="同學回饋的 LINE 訊息：起床後腿部較輕盈、右膝不再卡卡的，長期便秘也有了變化" width="1012" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 7 張回饋"><img src="images/feedback-07.jpg" alt="IG 限動：學員課前課後側面體態對照，以及陳心理醫師說「很有趣，很精準」" width="870" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 8 張回饋"><img src="images/feedback-08.jpg" alt="IG 限動：妃妃老師培訓的教練把方法帶給自己的學員，學員回饋很好" width="846" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 9 張回饋"><img src="images/feedback-09.jpg" alt="學員回饋的 LINE 訊息：排便順暢，嚴重便秘的困擾消失了" width="842" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+    </ul>
+    <div class="voices-nav">
+      <button type="button" data-dir="-1" aria-label="上一張"><svg class="icon"><use href="#arrow"/></svg></button>
+      <button type="button" data-dir="1" aria-label="下一張"><svg class="icon"><use href="#arrow"/></svg></button>
     </div>
   </section>
 
@@ -513,35 +607,12 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
         <h2 class="sec-title">關於妃妃老師</h2>
         <ul class="roles"><li>體態呼吸</li><li>筋膜調整</li><li>人魚／水感控制教學</li></ul>
         <p>妃妃老師是一位橫跨體態呼吸、筋膜調整與人魚／水感控制領域的教學者，長期專注於身體覺察、呼吸空間開發、動作控制與神經穩定。</p>
-        <p>她的教學不只著重於表面的姿勢修正，而是從呼吸節律、肌群協調、質心穩定與空間感出發，協助學生建立更省力、更穩定的身體使用方式。</p>
-        <p>課程風格細膩且具有高度覺察性，透過循序引導，幫助學生重新理解呼吸、面部與身體之間的連結，建立更自然且輕鬆的身體狀態。</p>
+        <details class="bio">
+          <summary>看完整介紹</summary>
+          <p>她的教學不只著重於表面的姿勢修正，而是從呼吸節律、肌群協調、質心穩定與空間感出發，協助學生建立更省力、更穩定的身體使用方式。</p>
+          <p>課程風格細膩且具有高度覺察性，透過循序引導，幫助學生重新理解呼吸、面部與身體之間的連結，建立更自然且輕鬆的身體狀態。</p>
+        </details>
       </div>
-    </div>
-  </section>
-
-  <section class="sec voices" id="voices">
-    <div class="wrap">
-      <div class="voices-head">
-        <div>
-          <h2 class="sec-title">上過課的人怎麼說</h2>
-          <p class="sec-lead">學員、教練與同行傳來的訊息，原封不動放在這裡。</p>
-        </div>
-      </div>
-    </div>
-    <ul class="shots" tabindex="0" aria-label="學員回饋截圖，可左右滑動">
-          <li><button type="button" aria-label="放大看第 1 張回饋"><img src="images/feedback-01.jpg" alt="物理治療師 Tarek 教練在 IG 限動分享：妃妃教練的想法跟知識讓我很敬佩，想一起報名她明年的課程" width="865" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
-          <li><button type="button" aria-label="放大看第 2 張回饋"><img src="images/feedback-02.jpg" alt="撒冷教練的 LINE 訊息：每天暖身都練老師教的，這次生理期不太痛，也沒有那麼腰痠" width="752" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
-          <li><button type="button" aria-label="放大看第 3 張回饋"><img src="images/feedback-03.jpg" alt="IG 限動：陳醫師課後問「妳這套呼吸到底去國外哪裡學的？」，學員留言「真的不虛此行」" width="807" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
-          <li><button type="button" aria-label="放大看第 4 張回饋"><img src="images/feedback-04.jpg" alt="Ben 教練在 IG 分享自己上課前後的側面體態對照圖" width="808" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
-          <li><button type="button" aria-label="放大看第 5 張回饋"><img src="images/feedback-05.jpg" alt="Ben 的 LINE 訊息：有位呼吸治療師背景的學生對老師的呼吸系統有興趣，稱讚系統很讚" width="1180" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
-          <li><button type="button" aria-label="放大看第 6 張回饋"><img src="images/feedback-06.jpg" alt="同學回饋的 LINE 訊息：起床後腿部較輕盈、右膝不再卡卡的，長期便秘也有了變化" width="1012" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
-          <li><button type="button" aria-label="放大看第 7 張回饋"><img src="images/feedback-07.jpg" alt="IG 限動：學員課前課後側面體態對照，以及陳心理醫師說「很有趣，很精準」" width="870" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
-          <li><button type="button" aria-label="放大看第 8 張回饋"><img src="images/feedback-08.jpg" alt="IG 限動：妃妃老師培訓的教練把方法帶給自己的學員，學員回饋很好" width="846" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
-          <li><button type="button" aria-label="放大看第 9 張回饋"><img src="images/feedback-09.jpg" alt="學員回饋的 LINE 訊息：排便順暢，嚴重便秘的困擾消失了" width="842" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
-    </ul>
-    <div class="voices-nav">
-      <button type="button" data-dir="-1" aria-label="上一張"><svg class="icon"><use href="#arrow"/></svg></button>
-      <button type="button" data-dir="1" aria-label="下一張"><svg class="icon"><use href="#arrow"/></svg></button>
     </div>
   </section>
 
@@ -587,7 +658,10 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
     <div>重新學會呼吸，把緊繃、壓力與淺眠，慢慢還給身體。</div>
     <div class="f-links">
       <a href="https://forms.gle/XpDd1TbTDiz8NkLdA" target="_blank" rel="noopener">報名表單</a>
-      <a href="https://www.instagram.com/fifi_yogamomy_tw" target="_blank" rel="noopener">IG ＠fifi_yogamomy_tw</a>
+    </div>
+    <div class="f-ig">
+      <a href="https://www.instagram.com/fifi_yogamomy_tw" target="_blank" rel="noopener"><small>呼吸 IG</small><span>@fifi_yogamomy_tw</span></a>
+      <a href="https://www.instagram.com/fifi.tensegrity" target="_blank" rel="noopener"><small>水域 IG</small><span>@fifi.tensegrity</span></a>
     </div>
     <p class="disc">本課程為呼吸與身體覺察教學，屬一般保健與運動練習，非醫療行為，不能取代任何醫療診斷、治療或藥物。若有相關疾病或身體不適，請先諮詢專業醫療人員。個人練習成效因人而異。</p>
     <div>© 2026 妃妃老師的呼吸精緻專班</div>
@@ -600,6 +674,7 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
   <a href="#video"><svg class="icon"><use href="#playi"/></svg>看免費課</a>
   <a class="go" href="#enroll">我要報名<svg class="icon"><use href="#arrow"/></svg></a>
 </nav>
+<a class="fab" href="https://www.instagram.com/fifi_yogamomy_tw" target="_blank" rel="noopener" aria-label="到 Instagram 看妃妃老師的呼吸帳號"><svg class="icon"><use href="#ig"/></svg><span>看看我的 IG</span></a>
 
 <script>
 // 手機：課程分頁
@@ -609,19 +684,25 @@ document.querySelectorAll('.tabs button').forEach(function(b){
     document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b);});
   });
 });
-// 手機：捲過首屏時，頂列往上收、底部報名列往上出現（同一個時間點）；到報名區底部列再收起。
-// 往回（往上）捲時頂列會再滑出來，讓人隨時看得到這是誰的課；再往下捲又收起
+// 手機：頂列一直固定在上面（上面有目錄，隨時要能按）；捲過首屏後底部報名列出現，到報名區再收起
 (function(){
-  var dock=document.querySelector('.dock'),top=document.querySelector('.top'),hero=document.querySelector('.hero'),en=document.querySelector('.t-stub'),h=true,e=false,back=false,ly=window.scrollY;
+  var dock=document.querySelector('.dock'),top=document.querySelector('.top'),hero=document.querySelector('.hero'),en=document.querySelector('.t-stub'),h=true,e=false,ly=window.scrollY;
   if(!('IntersectionObserver' in window)){dock.classList.remove('hide');return;}
-  function up(){dock.classList.toggle('hide',h||e);top.classList.toggle('gone',!h&&!back);}
+  function up(){dock.classList.toggle('hide',h||e);}
+  // 手機目錄：開關、點項目後收起、點外面或按 Esc 收起、一捲動就收起
+  var mb=document.querySelector('.menu-btn');
+  function menu(on){top.classList.toggle('open',on);mb.setAttribute('aria-expanded',on);}
+  mb.addEventListener('click',function(ev){ev.stopPropagation();menu(!top.classList.contains('open'));});
+  document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){menu(false);});});
+  document.addEventListener('click',function(ev){if(top.classList.contains('open')&&!ev.target.closest('.nav'))menu(false);});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&top.classList.contains('open')){menu(false);mb.focus();}});
   new IntersectionObserver(function(x){h=x[0].isIntersecting;up();},{threshold:.25}).observe(hero);
   new IntersectionObserver(function(x){e=x[0].isIntersecting;up();},{threshold:.15}).observe(en);
   window.addEventListener('scroll',function(){
     var y=window.scrollY,d=y-ly;
     if(Math.abs(d)<8)return;
     ly=y;
-    if((d<0)!==back){back=d<0;up();}
+    if(top.classList.contains('open'))menu(false);
   },{passive:true});
 })();
 // 捲到每個區塊時，該區塊的內容整塊一起浮出（一個背景色塊動一次）
@@ -634,6 +715,18 @@ document.querySelectorAll('.tabs button').forEach(function(b){
     xs.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});
   },{rootMargin:'0px 0px -14% 0px',threshold:0});
   els.forEach(function(el){io.observe(el);});
+})();
+// 合照相簿：左右鈕換張，圓點跟著目前那張
+(function(){
+  var t=document.querySelector('.album-track');if(!t)return;
+  var bs=document.querySelectorAll('.album-ui button'),ds=document.querySelectorAll('.album-dots i'),n=t.children.length;
+  function at(){return Math.round(t.scrollLeft/t.clientWidth);}
+  function sync(){var i=at();ds.forEach(function(d,k){d.classList.toggle('on',k===i);});bs[0].disabled=i<=0;bs[1].disabled=i>=n-1;}
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    var i=Math.max(0,Math.min(n-1,at()+(+b.dataset.dir)));
+    t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});
+  });});
+  t.addEventListener('scroll',sync,{passive:true});sync();
 })();
 // 學員回饋：左右按鈕捲動、點圖放大
 (function(){
