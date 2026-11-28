@@ -609,13 +609,20 @@ document.querySelectorAll('.tabs button').forEach(function(b){
     document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b);});
   });
 });
-// 手機：捲過首屏時，頂列往上收、底部報名列往上出現（同一個時間點）；到報名區底部列再收起
+// 手機：捲過首屏時，頂列往上收、底部報名列往上出現（同一個時間點）；到報名區底部列再收起。
+// 往回（往上）捲時頂列會再滑出來，讓人隨時看得到這是誰的課；再往下捲又收起
 (function(){
-  var dock=document.querySelector('.dock'),top=document.querySelector('.top'),hero=document.querySelector('.hero'),en=document.querySelector('.t-stub'),h=true,e=false;
+  var dock=document.querySelector('.dock'),top=document.querySelector('.top'),hero=document.querySelector('.hero'),en=document.querySelector('.t-stub'),h=true,e=false,back=false,ly=window.scrollY;
   if(!('IntersectionObserver' in window)){dock.classList.remove('hide');return;}
-  function up(){dock.classList.toggle('hide',h||e);top.classList.toggle('gone',!h);}
+  function up(){dock.classList.toggle('hide',h||e);top.classList.toggle('gone',!h&&!back);}
   new IntersectionObserver(function(x){h=x[0].isIntersecting;up();},{threshold:.25}).observe(hero);
   new IntersectionObserver(function(x){e=x[0].isIntersecting;up();},{threshold:.15}).observe(en);
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY,d=y-ly;
+    if(Math.abs(d)<8)return;
+    ly=y;
+    if((d<0)!==back){back=d<0;up();}
+  },{passive:true});
 })();
 // 捲到每個區塊時，該區塊的內容整塊一起浮出（一個背景色塊動一次）
 (function(){
