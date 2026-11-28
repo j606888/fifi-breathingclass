@@ -31,6 +31,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--
 body{font-family:var(--sans);font-size:16.5px;line-height:1.85;color:var(--body);background:var(--ground);overflow-x:hidden}
 ::selection{background:var(--gold-soft);color:var(--ink)}
 img{display:block;max-width:100%;height:auto}
+/* 手機：頁面本身不讓兩指縮放（容易誤觸），只留上下左右捲動。放大看截圖的視窗不在這幾個容器裡，所以那裡還是可以兩指放大看小字 */
+main,footer,.top,.dock{touch-action:pan-x pan-y}
 a{color:inherit}
 :focus-visible{outline:2.5px solid var(--kaki);outline-offset:3px;border-radius:6px}
 h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);line-height:1.3;text-wrap:balance}
