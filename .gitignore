@@ -1,3 +1,5 @@
 .DS_Store
 proposals/
 .playwright-cli/
+.vercel
+.env*
