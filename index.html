@@ -192,6 +192,56 @@ section{scroll-margin-top:76px}
 .roles li{padding:.25em 1em;border-radius:999px;background:var(--cream);color:var(--kaki-deep);font-weight:700;font-size:14.5px}
 .teacher p+p{margin-top:.9em}
 .teacher p{max-width:36em}
+/* Level 3 之後：只列主題的進程表 */
+.path{margin-top:clamp(36px,4.5vw,60px);max-width:820px}
+.path h3{font-size:22px;font-weight:700}
+.path ol{list-style:none;margin-top:1em;border-bottom:1.5px solid var(--gold)}
+.path li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:0 1em;align-items:baseline;padding:.85em 0;border-top:1.5px solid var(--gold)}
+.path small{font-family:var(--latin);font-style:italic;font-size:20px;color:var(--kaki-deep);line-height:1.3;white-space:nowrap}
+.path span{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:17.5px;line-height:1.6}
+.path span i{font-style:normal;color:var(--gold);margin:0 .3em}
+.path .soon small,.path .soon span{color:var(--sub)}
+.path .soon span{font-family:var(--sans);font-weight:400;font-size:15.5px;letter-spacing:.14em}
+
+/* 學員回饋：橫向滑動的截圖 */
+.voices{background:var(--cream);overflow:hidden;position:relative}
+.voices-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.voices-nav{display:flex;gap:10px;position:absolute;top:calc(clamp(60px,7.5vw,104px) + 12px);right:max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)))}
+.voices-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:none;color:var(--kaki-deep);cursor:pointer;display:grid;place-items:center;font-size:17px;transition:background .25s,opacity .25s}
+.voices-nav button:first-child .icon{transform:scaleX(-1)}
+.voices-nav button:hover{background:var(--gold-soft)}
+.voices-nav button:disabled{opacity:.35;cursor:default;background:none}
+.shots{--h:clamp(400px,62vh,540px);--edge:max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)));list-style:none;display:flex;gap:16px;margin-top:2.2em;padding:6px var(--edge) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots:focus-visible{outline:2px solid var(--kaki);outline-offset:-2px}
+.shots li{flex:none;scroll-snap-align:start}
+.shots button{display:block;position:relative;border:0;padding:0;background:var(--dun-soft);border-radius:20px;overflow:hidden;cursor:zoom-in;box-shadow:0 22px 30px -22px rgba(68,44,27,.6);transition:transform .35s var(--ease)}
+.shots button:hover{transform:translateY(-4px)}
+.shots img{height:var(--h);width:auto;max-width:none;-webkit-user-drag:none;user-select:none}
+@media (hover:hover) and (pointer:fine){.shots,.shots button{cursor:grab}}
+.shots.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.shots.drag button{cursor:grabbing;transform:none}
+.zoom{border:0;padding:0;background:none;max-width:100vw;max-height:100dvh;margin:auto;overflow:visible}
+.zoom::backdrop{background:rgba(44,28,17,.86)}
+.zoom img{max-width:min(94vw,560px);max-height:92dvh;width:auto;height:auto;border-radius:16px;cursor:zoom-out}
+.zoom button{position:fixed;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,251,244,.94);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);transition:background .2s,opacity .2s}
+.zoom button:hover{background:#fff}
+.zoom button:disabled{opacity:.3;cursor:default}
+.zoom .z-x{top:14px;right:14px;font-size:24px;line-height:1}
+.zoom .z-prev,.zoom .z-next{top:50%;margin-top:-23px}
+.zoom .z-prev{left:max(10px,calc(50vw - 360px))}
+.zoom .z-next{right:max(10px,calc(50vw - 360px))}
+.zoom .z-prev .icon{transform:scaleX(-1)}
+.zoom .z-n{position:fixed;top:24px;left:18px;color:var(--cream);font-size:14px;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.shots .zm{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:.35em;padding:.28em .75em .28em .6em;border-radius:999px;background:rgba(255,251,244,.94);color:var(--ink);font:500 13px/1.6 var(--sans);letter-spacing:.08em;box-shadow:0 6px 14px -6px rgba(0,0,0,.55)}
+.shots.glide{scroll-snap-type:none}
+/* 窄螢幕：左右鈕移到圖片下方，不蓋住截圖內容 */
+@media (max-width:760px){
+  .zoom img{max-height:calc(100dvh - 150px)}
+  .zoom .z-prev,.zoom .z-next{top:auto;margin:0;bottom:calc(14px + env(safe-area-inset-bottom))}
+  .zoom .z-prev{left:calc(50% - 60px)}
+  .zoom .z-next{right:calc(50% - 60px)}
+}
 
 /* FAQ */
 .qa{display:grid;grid-template-columns:minmax(0,1fr);margin-top:2em;max-width:820px;border-bottom:1.5px solid var(--gold)}
@@ -210,9 +260,11 @@ section{scroll-margin-top:76px}
 .enroll::before,.enroll::after{content:"";position:absolute;border-radius:50%;background:rgba(255,249,238,.22)}
 .enroll::before{width:380px;height:380px;left:-120px;top:-140px}
 .enroll::after{width:300px;height:300px;right:-80px;bottom:-130px;background:rgba(184,92,42,.25)}
-.ticket{position:relative;z-index:1;background:var(--cream);border-radius:28px;display:grid;grid-template-columns:1.25fr .75fr;box-shadow:0 30px 46px -28px rgba(68,44,27,.7)}
-.ticket::before,.ticket::after{content:"";position:absolute;left:62.5%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:var(--gold)}
-.ticket::before{top:-18px}.ticket::after{bottom:-18px}
+/* 票券的缺口是真的挖掉（mask），陰影掛在外層用 drop-shadow，才會沿著缺口的形狀走 */
+.ticket-cast{position:relative;z-index:1;filter:drop-shadow(0 22px 20px rgba(68,44,27,.3))}
+.ticket{--notch:15px;background:var(--cream);border-radius:28px;display:grid;grid-template-columns:1.25fr .75fr;
+  -webkit-mask:radial-gradient(circle var(--notch) at 62.5% 0,#0000 calc(100% - .6px),#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at 62.5% 100%,#0000 calc(100% - .6px),#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle var(--notch) at 62.5% 0,#0000 calc(100% - .6px),#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at 62.5% 100%,#0000 calc(100% - .6px),#000) bottom/100% 51% no-repeat}
 .t-main{padding:clamp(28px,4.5vw,60px)}
 .t-main h2{font-size:clamp(34px,4.4vw,58px);font-weight:900}
 .t-main .lead{max-width:26em}
@@ -222,7 +274,7 @@ section{scroll-margin-top:76px}
 .when dt{font-size:14px;color:var(--sub);letter-spacing:.08em}
 .when dd{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:16.5px;line-height:1.6;font-variant-numeric:tabular-nums}
 .when small{display:block;font-family:var(--sans);font-weight:400;font-size:13.5px;color:var(--sub)}
-.t-stub{border-left:2px dashed var(--dun);padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}
+.t-stub{border-left:0;background:repeating-linear-gradient(var(--dun) 0 7px,#0000 7px 13px) 0 50%/2px calc(100% - 72px) no-repeat;padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}
 .t-stub strong{font-family:var(--serif);font-size:21px;color:var(--ink)}
 .t-stub .btn{font-size:16.5px;padding:.9em 1.8em}
 .t-stub p{font-size:13.5px;line-height:1.7;color:var(--body)}
@@ -253,7 +305,9 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
   .hero{overflow-x:clip;padding-bottom:44px}
   .hero .note i{display:none}
   .hero .note span{display:block}
-  .breath small{bottom:-2.4em}
+  .breath{bottom:1.5%}
+  .breath small{bottom:-1.7em}
+  .stage{margin-bottom:40px}
   .levels{grid-template-columns:1fr;margin-top:1.2em}
   .tabs{display:flex;margin-top:1.6em;background:var(--dun-soft);border-radius:999px;padding:5px}
   .tabs button{flex:1;border:0;background:none;font:inherit;font-weight:700;color:var(--body);padding:.6em .4em;border-radius:999px;cursor:pointer;font-size:15px}
@@ -261,9 +315,11 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
   .levels[data-show="1"] .l2,.levels[data-show="2"] .l1{display:none}
   .level{border-radius:110px 110px 24px 24px}
     .intro figure{order:-1}
-  .ticket{grid-template-columns:1fr}
-  .ticket::before,.ticket::after{display:none}
-  .t-stub{border-left:0;border-top:2px dashed var(--dun)}
+  .voices-nav{top:auto;right:0;left:0;bottom:56px;justify-content:center;gap:14px}
+  .voices-nav button{width:48px;height:48px;background:var(--cream)}
+  .shots{--h:clamp(380px,58vh,470px);gap:12px;padding-bottom:92px}
+  .ticket{grid-template-columns:1fr;-webkit-mask:none;mask:none}
+  .t-stub{background:none;border-top:2px dashed var(--dun)}
   .top{transition:transform .5s var(--ease),opacity .3s}
   .top.gone{transform:translateY(-105%);opacity:0;pointer-events:none}
   footer{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
@@ -275,6 +331,8 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
 @media (max-width:560px){
   body{font-size:16px}
   .brand{font-size:14.5px}
+  .path li{grid-template-columns:1fr;gap:0}
+  .path span{font-size:16.5px}
   .signals{grid-template-columns:1fr}
   .signals li{font-size:17px;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;padding:1.1em 1.2em}
   .signals .bars{margin:0}
@@ -297,6 +355,7 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
   <symbol id="playi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5.2-3.2z"/></symbol>
   <symbol id="leaf" viewBox="0 0 24 24"><path d="M20.5 3.5C11 3 4.5 7.5 4.6 15.2c0 1.3.3 2.5.8 3.5L3 21.2l.9.9 2.5-2.4c1 .5 2.2.8 3.4.8 7.700 0 11.200-7.300 10.700-17zM8 17.300l-.9-.9C10 12.500 13 9.800 17 7.600l.5.900C13.800 10.600 10.800 13.300 8 17.300z"/></symbol>
 </svg>
@@ -309,6 +368,7 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
       <a href="#course">課程大綱</a>
       <a href="#video">免費分享課</a>
       <a href="#teacher">關於老師</a>
+      <a href="#voices">學員回饋</a>
       <a href="#faq">常見問題</a>
     </nav>
     <a class="btn" href="#enroll">立即報名</a>
@@ -325,9 +385,10 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
         </h1>
         <p class="lead">你以為呼吸是本能，其實大多數人一輩子都在<b>「淺淺地喘」</b>。用一堂課的時間，把呼吸重新練回來，鬆開緊繃、壓力與淺眠。</p>
         <div class="facts">
-          <span><svg class="leaf"><use href="#leaf"/></svg>高雄・實體精緻小班</span>
+          <span><svg class="leaf"><use href="#leaf"/></svg>實體精緻小班</span>
           <span><svg class="leaf"><use href="#leaf"/></svg>限額招生</span>
           <span><svg class="leaf"><use href="#leaf"/></svg>新手也能上手</span>
+          <span><svg class="leaf"><use href="#leaf"/></svg>歡迎企業、教室揪團開課</span>
         </div>
         <div class="actions">
           <a class="btn" href="#enroll">我要報名<svg class="icon"><use href="#arrow"/></svg></a>
@@ -385,7 +446,7 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
       <div class="course-head">
         <div>
           <h2 class="sec-title">課程大綱</h2>
-          <p class="sec-lead">分成 Level 1 與 Level 2 兩階段，循序把核心呼吸控制一層一層堆疊起來。</p>
+          <p class="sec-lead">從 Level 1 開始，循序把核心呼吸控制一層一層堆疊起來。</p>
         </div>
       </div>
       <div class="tabs" role="tablist" aria-label="課程階段">
@@ -412,6 +473,16 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
             <li><div><h4>正式建立核心 Level 2 的執行能力</h4></div></li>
           </ol>
         </div>
+      </div>
+      <div class="path">
+        <h3>打好基礎之後，繼續往上堆疊</h3>
+        <ol>
+          <li><small>Level 3</small><span>骨盆帶 I<i>／</i>Level 1–3 整合</span></li>
+          <li><small>Level 4</small><span>橫膈節律<i>／</i>深前線支撐提拉</span></li>
+          <li><small>Level 5</small><span>骨盆帶 II<i>／</i>臀線整合・腹壁張力重建</span></li>
+          <li class="soon"><small>Level 6</small><span>敬請期待</span></li>
+          <li class="soon"><small>Level 7</small><span>敬請期待</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -448,12 +519,38 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
     </div>
   </section>
 
+  <section class="sec voices" id="voices">
+    <div class="wrap">
+      <div class="voices-head">
+        <div>
+          <h2 class="sec-title">上過課的人怎麼說</h2>
+          <p class="sec-lead">學員、教練與同行傳來的訊息，原封不動放在這裡。</p>
+        </div>
+      </div>
+    </div>
+    <ul class="shots" tabindex="0" aria-label="學員回饋截圖，可左右滑動">
+          <li><button type="button" aria-label="放大看第 1 張回饋"><img src="images/feedback-01.jpg" alt="物理治療師 Tarek 教練在 IG 限動分享：妃妃教練的想法跟知識讓我很敬佩，想一起報名她明年的課程" width="865" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 2 張回饋"><img src="images/feedback-02.jpg" alt="撒冷教練的 LINE 訊息：每天暖身都練老師教的，這次生理期不太痛，也沒有那麼腰痠" width="752" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 3 張回饋"><img src="images/feedback-03.jpg" alt="IG 限動：陳醫師課後問「妳這套呼吸到底去國外哪裡學的？」，學員留言「真的不虛此行」" width="807" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 4 張回饋"><img src="images/feedback-04.jpg" alt="Ben 教練在 IG 分享自己上課前後的側面體態對照圖" width="808" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 5 張回饋"><img src="images/feedback-05.jpg" alt="Ben 的 LINE 訊息：有位呼吸治療師背景的學生對老師的呼吸系統有興趣，稱讚系統很讚" width="1180" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 6 張回饋"><img src="images/feedback-06.jpg" alt="同學回饋的 LINE 訊息：起床後腿部較輕盈、右膝不再卡卡的，長期便秘也有了變化" width="1012" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 7 張回饋"><img src="images/feedback-07.jpg" alt="IG 限動：學員課前課後側面體態對照，以及陳心理醫師說「很有趣，很精準」" width="870" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 8 張回饋"><img src="images/feedback-08.jpg" alt="IG 限動：妃妃老師培訓的教練把方法帶給自己的學員，學員回饋很好" width="846" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+          <li><button type="button" aria-label="放大看第 9 張回饋"><img src="images/feedback-09.jpg" alt="學員回饋的 LINE 訊息：排便順暢，嚴重便秘的困擾消失了" width="842" height="1400" loading="lazy"><span class="zm" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg>放大</span></button></li>
+    </ul>
+    <div class="voices-nav">
+      <button type="button" data-dir="-1" aria-label="上一張"><svg class="icon"><use href="#arrow"/></svg></button>
+      <button type="button" data-dir="1" aria-label="下一張"><svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+
   <section class="sec faq" id="faq">
     <div class="wrap">
       <h2 class="sec-title">報名前常見的問題</h2>
       <div class="qa">
         <details><summary><h3>完全沒有基礎，可以上嗎？</h3></summary><p>可以。課程從 Level 1 核心基礎開始，老師會循序引導、逐一確認，新手也能上手。</p></details>
-        <details><summary><h3>上課時間、地點和費用是？</h3></summary><p>本期在高雄：1 月 10 日（日），Level 1 上午 10:00–12:00、Level 2 下午 14:00–16:00。地點是高雄市三民區正興路 117 號 3 樓（迷客夏樓上）。費用與匯款方式寫在報名表單裡。</p></details>
+        <details><summary><h3>上課時間、地點和費用是？</h3></summary><p>報名表單有各教室資訊：最新的開課場次、上課時間、地點、費用與匯款方式都寫在裡面，以表單為準。</p></details>
         <details><summary><h3>上課要穿什麼？</h3></summary><p>請穿合身的服裝，運動內衣、貼身背心、緊身褲都可以，避免寬鬆上衣。課堂上會幫你拍課前、課後的體態紀錄照，合身才看得出身體線條的變化。現場可以更衣。</p></details>
         <details><summary><h3>臨時不能來，可以退費嗎？</h3></summary><p>可以，依提出申請的時間計算：開課前 30 天以上全額退費（扣匯款手續費）、14–29 天退 90%、7–13 天退 80%、3–6 天退 50%。開課前 2 天內或開課後恕不退費，但可保留名額轉到下一梯次一次。完整規則寫在報名表單裡。</p></details>
         <details><summary><h3>還不確定適不適合我？</h3></summary><p>先看<a href="#video">免費分享課</a>，跟著妃妃老師練一次，感受引導方式再決定。</p></details>
@@ -463,24 +560,23 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
 
   <section class="sec enroll" id="enroll">
     <div class="wrap">
-      <div class="ticket">
+      <div class="ticket-cast"><div class="ticket">
         <div class="t-main">
           <h2>現在就把身體<br>交還給呼吸</h2>
           <p class="lead">實體精緻小班，帶你把長期的緊繃、壓力與淺眠一層一層鬆開。這是你可以帶一輩子的能力。</p>
           <dl class="when">
-            <div><dt>本期場次</dt><dd>高雄場・1 月 10 日（日）</dd></div>
-            <div><dt>Level 1</dt><dd>上午 10:00–12:00</dd></div>
-            <div><dt>Level 2</dt><dd>下午 14:00–16:00</dd></div>
-            <div><dt>地點</dt><dd>高雄市三民區正興路 117 號 3 樓<small>迷客夏樓上</small></dd></div>
+            <div><dt>開課資訊</dt><dd>最新場次與時間都在報名表單</dd></div>
+            <div><dt>上課地點</dt><dd>報名表單有各教室資訊</dd></div>
             <div><dt>人數</dt><dd>小班制，限額招生</dd></div>
+            <div><dt>揪團開課</dt><dd>歡迎企業、教室揪團開課</dd></div>
           </dl>
         </div>
         <div class="t-stub">
           <strong>各班名額有限・額滿即止</strong>
           <a class="btn" href="https://forms.gle/XpDd1TbTDiz8NkLdA" target="_blank" rel="noopener">立即填表報名<svg class="icon"><use href="#arrow"/></svg></a>
-          <p>費用與匯款方式請見報名表單<br>（先完成匯款，再填表）</p>
+          <p>場次、教室、費用與匯款方式請見報名表單<br>（先完成匯款，再填表）</p>
         </div>
-      </div>
+      </div></div>
     </div>
   </section>
 </main>
@@ -497,6 +593,8 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
     <div>© 2026 妃妃老師的呼吸精緻專班</div>
   </div>
 </footer>
+
+<dialog class="zoom" aria-label="放大的回饋截圖"><img alt=""><span class="z-n" aria-live="polite"></span><button type="button" class="z-prev" aria-label="上一張"><svg class="icon"><use href="#arrow"/></svg></button><button type="button" class="z-next" aria-label="下一張"><svg class="icon"><use href="#arrow"/></svg></button><button type="button" class="z-x" aria-label="關閉">×</button></dialog>
 
 <nav class="dock hide" aria-label="快速動作">
   <a href="#video"><svg class="icon"><use href="#playi"/></svg>看免費課</a>
@@ -529,6 +627,87 @@ document.querySelectorAll('.tabs button').forEach(function(b){
     xs.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});
   },{rootMargin:'0px 0px -14% 0px',threshold:0});
   els.forEach(function(el){io.observe(el);});
+})();
+// 學員回饋：左右按鈕捲動、點圖放大
+(function(){
+  var box=document.querySelector('.shots'),btns=document.querySelectorAll('.voices-nav button'),dlg=document.querySelector('.zoom');
+  function sync(){btns[0].disabled=box.scrollLeft<4;btns[1].disabled=box.scrollLeft>box.scrollWidth-box.clientWidth-4;}
+  // 箭頭一次只移動一張：找出目前貼齊左邊的那張，往前或往後一張
+  var lis=[].slice.call(box.children),raf=0;
+  // 每張貼齊左邊時的捲動位置。每次現算，視窗寬度變了也不會跑掉
+  function pos(i){return lis[i].offsetLeft-lis[0].offsetLeft;}
+  function near(){var cur=0,d=1e9;lis.forEach(function(li,i){var v=Math.abs(pos(i)-box.scrollLeft);if(v<d){d=v;cur=i;}});return cur;}
+  var calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // 自己算的慢速捲動：瀏覽器內建的 smooth 太快，改成約半秒、起步快、慢慢停下來
+  function glide(to,ms){
+    cancelAnimationFrame(raf);
+    to=Math.max(0,Math.min(to,box.scrollWidth-box.clientWidth));
+    var from=box.scrollLeft,t0=0;
+    if(calm||Math.abs(to-from)<2){box.scrollLeft=to;box.classList.remove('glide');return;}
+    box.classList.add('glide');
+    raf=requestAnimationFrame(function step(t){
+      if(!t0)t0=t;
+      var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);
+      box.scrollLeft=from+(to-from)*e;
+      if(k<1)raf=requestAnimationFrame(step);else box.classList.remove('glide');
+    });
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var cur=near();
+    var to=Math.max(0,Math.min(lis.length-1,cur+(+b.dataset.dir)));
+    glide(pos(to),480);
+  });});
+  // 滑鼠：按住照片左右拖。拖過就不當成點擊，放開後貼齊最近的一張
+  var down=false,moved=false,sx=0,sl=0;
+  box.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    cancelAnimationFrame(raf);box.classList.remove('glide');
+    down=true;moved=false;sx=e.clientX;sl=box.scrollLeft;
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!down)return;
+    var dx=e.clientX-sx;
+    if(!moved&&Math.abs(dx)<6)return;
+    if(!moved){moved=true;box.classList.add('drag');}
+    box.scrollLeft=sl-dx;
+  });
+  function end(){
+    if(!down)return;down=false;
+    if(!moved)return;
+    var cur=near();
+    box.classList.add('glide');box.classList.remove('drag');
+    glide(pos(cur),380);
+  }
+  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+  box.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+  box.addEventListener('dragstart',function(e){e.preventDefault();});
+  box.addEventListener('scroll',sync,{passive:true});sync();
+  if(!dlg.showModal)return;
+  // 放大視窗：可以直接按左右看上一張、下一張（鍵盤方向鍵也可以），底下的列表會跟著停在同一張
+  var z=dlg.querySelector('img'),zp=dlg.querySelector('.z-prev'),zn=dlg.querySelector('.z-next'),zc=dlg.querySelector('.z-n'),at=0;
+  function show(i){
+    at=Math.max(0,Math.min(lis.length-1,i));
+    var im=lis[at].querySelector('img');
+    z.src=im.currentSrc||im.src;z.alt=im.alt;
+    zc.textContent=(at+1)+' / '+lis.length;
+    zp.disabled=at===0;zn.disabled=at===lis.length-1;
+  }
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    show(lis.indexOf(b.parentNode));dlg.showModal();
+  });
+  zp.addEventListener('click',function(e){e.stopPropagation();show(at-1);});
+  zn.addEventListener('click',function(e){e.stopPropagation();show(at+1);});
+  dlg.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();show(at-1);}
+    if(e.key==='ArrowRight'){e.preventDefault();show(at+1);}
+  });
+  dlg.addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('close',function(){
+    cancelAnimationFrame(raf);box.classList.add('glide');
+    box.scrollLeft=Math.min(pos(at),box.scrollWidth-box.clientWidth);
+    requestAnimationFrame(function(){box.classList.remove('glide');});
+  });
 })();
 document.querySelectorAll('.player').forEach(function(p){
   p.querySelector('button').addEventListener('click',function(){
