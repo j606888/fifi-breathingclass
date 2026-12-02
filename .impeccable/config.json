@@ -1,0 +1,71 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-26T18:51:55.354Z",
+        "reason": "user confirmed: binding Dun palette, chose '保留五色，可加白與淺色' for a bright warm-white base"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-26T18:51:55.366Z",
+        "reason": "static false positive: .sec has clamp(80px..) padding and .level-badge centers text in a 72px circle (verified in render)"
+      },
+      {
+        "rule": "repeating-gradient",
+        "value": "*",
+        "files": [
+          "water.html"
+        ],
+        "createdAt": "2026-12-02T09:46:27.424Z",
+        "reason": "direction contract: lane-rope floats are the pool world's divider, not decoration"
+      },
+      {
+        "rule": "grid-line-background",
+        "value": "*",
+        "files": [
+          "water.html"
+        ],
+        "createdAt": "2026-12-02T09:46:27.437Z",
+        "reason": "direction contract: the tile-grout grid is the page's ground (pool depth markings world)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "water.html"
+        ],
+        "createdAt": "2026-12-02T09:48:44.575Z",
+        "reason": "static false positive: sections pad through inner .wrap (max(20px,safe-area)); .method rows are ruled lists with 26px block padding (verified in render 390/1440)"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "water.html"
+        ],
+        "createdAt": "2026-12-02T10:09:15.691Z",
+        "reason": "user confirmed (2026-12-02): chose lane style D, rounded course cards with one 8px deep-water top band"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "water.html"
+        ],
+        "createdAt": "2026-12-02T10:14:05.267Z",
+        "reason": "static false positive: the <dialog class=zoom> img gets its src from JS when a feedback thumbnail is opened (verified: opens with image, 2/2 navigation works)"
+      }
+    ]
+  }
+}

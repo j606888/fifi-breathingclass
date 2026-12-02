@@ -59,6 +59,12 @@ section{scroll-margin-top:76px}
 .nav a:hover{color:var(--ink);background-size:100% 2px}
 .top .btn{padding:.5em 1.1em;font-size:13.5px;letter-spacing:.14em;text-indent:.14em;box-shadow:none}
 .menu-btn,.nav .nav-ig{display:none}
+.switch{display:flex;flex:none;padding:3px;border-radius:999px;background:var(--ink)}
+.switch a{display:flex;align-items:center;min-height:34px;padding:0 15px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.12em;text-decoration:none;color:var(--dun);white-space:nowrap;transition:background .2s,color .2s}
+.switch a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.switch a[aria-current="page"]{background:var(--cream);color:var(--ink)}
+@media (max-width:1200px) and (min-width:901px){.b-long{display:none}.nav{gap:18px;font-size:14.5px}.top .wrap{gap:20px}}
+.nav a{white-space:nowrap}
 
 /* HERO */
 .hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(64px,7vw,96px)}
@@ -344,6 +350,8 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
   .nav-ig i .icon{width:19px;height:19px;stroke-width:2.1}
   .nav-ig .out{margin-left:auto;color:var(--kaki-deep);width:18px;height:18px}
   .top .wrap{justify-content:space-between;height:60px}
+  .b-long{display:none}
+  .switch a{padding:0 11px;letter-spacing:.06em}
   .brand{font-size:15.5px}
   .hero .wrap,.pain .wrap,.intro .wrap,.video .wrap,.teacher .wrap{grid-template-columns:1fr}
   .hero{padding-top:22px}
@@ -422,7 +430,8 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><svg class="leaf"><use href="#leaf"/></svg>妃妃老師的呼吸精緻專班</a>
+    <a class="brand" href="#top"><svg class="leaf"><use href="#leaf"/></svg>妃妃老師<span class="b-long">的呼吸精緻專班</span></a>
+    <nav class="switch" aria-label="切換課程"><a href="index.html" aria-current="page">呼吸</a><a href="water.html">水域</a></nav>
     <nav class="nav" id="toc" aria-label="頁面段落">
       <a href="#about">不只是深呼吸</a>
       <a href="#course">課程大綱</a>
@@ -659,6 +668,7 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
     <div>重新學會呼吸，把緊繃、壓力與淺眠，慢慢還給身體。</div>
     <div class="f-links">
       <a href="https://forms.gle/XpDd1TbTDiz8NkLdA" target="_blank" rel="noopener">報名表單</a>
+      <a href="water.html">水域課程：美人魚與水感課</a>
     </div>
     <div class="f-ig">
       <a href="https://www.instagram.com/fifi_yogamomy_tw" target="_blank" rel="noopener"><small>呼吸 IG</small><span>@fifi_yogamomy_tw</span></a>
