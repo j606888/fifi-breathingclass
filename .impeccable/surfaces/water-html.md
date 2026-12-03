@@ -11,6 +11,8 @@ Mode: persuade. Second page for 妃妃老師: her water courses (PADI mermaid ex
 
 Constraints (owner, 2026-12-02): no prices, no city/pool names, no LINE ID on the page. Adult courses as three cards each linking its own form; children get their own section; bottom "不確定選哪個？" links the assessment form. Copy only from her forms, Canva and IG; testimonials verbatim. Links to index.html (breathing class) and back.
 
+Owner, 2026-12-03: adult section has exactly three lanes; 兒童水感 and 兒童美人魚 are two separate cards in the kids section (same form for now), both in the alternating left/right layout. Album splits into videos (adult/child/adult/child, muted autoplay, per-video 開音樂 button) and a photo wall.
+
 Unresolved: teacher portrait (client to confirm which photos are her); hi-res originals; minor portrait consent. Placeholders marked in code comments only.
 
 ## Direction contract
