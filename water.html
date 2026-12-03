@@ -3,13 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>水域課程｜妃妃老師的美人魚與水感課</title>
-<meta name="description" content="妃妃老師的水域課程：美人魚潛水體驗課、水感課、PADI 美人魚證照班與兒童深水水感。安定，永遠在技巧之前。">
+<title>美人魚潛水體驗、水感課、PADI 美人魚證照｜妃妃老師水域課程</title>
+<meta name="description" content="妃妃老師的水域課程：美人魚潛水體驗、水感課、PADI 美人魚證照班，還有兒童水感與兒童美人魚。小班教學，不會游泳也能報名；不確定選哪門，可先填課前評估表。">
+<link rel="canonical" href="https://fifi-breathing-system.com/water.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="妃妃老師">
+<meta property="og:url" content="https://fifi-breathing-system.com/water.html">
+<meta property="og:title" content="妃妃老師的水域課程｜美人魚與水感課">
+<meta property="og:description" content="美人魚體驗、水感課、PADI 美人魚證照、兒童水感與兒童美人魚。安定，永遠在技巧之前。">
+<meta property="og:image" content="https://fifi-breathing-system.com/images/og-water.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23157089'/%3E%3Cpath d='M10 4h4v10h4v3h-4v3h-4v-3H6v-3h4z' fill='%23EAF4F5'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#EAF4F5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Noto+Sans+TC:wght@400..900&display=swap" rel="stylesheet">
 <style>
 /* 泳池深度標記：從池邊往深水區走。每一段是一個水深，底色越往下越深；
    池壁漆上的深度數字當段落標記，黑色泳道 T 字和浮球繩當分隔，浮球金是唯一的暖色。 */
@@ -195,32 +208,39 @@ p{text-wrap:pretty}
 .album{--glow:rgba(120,205,218,.13);--from:#135A6D;--to:#0F4A5C;background-color:var(--d4)}
 .album h2{font-size:clamp(26px,3.4vw,38px)}
 .strip{margin-top:30px;display:flex;gap:14px;overflow-x:auto;padding:4px max(20px,calc((100vw - var(--wrap))/2 + 20px)) 18px;scrollbar-width:thin;scrollbar-color:var(--float) transparent;-webkit-overflow-scrolling:touch}
-.strip{cursor:grab;user-select:none;-webkit-user-select:none}
+.strip{position:relative;z-index:21;cursor:grab;user-select:none;-webkit-user-select:none}
 .strip.dragging,.shots.dragging{cursor:grabbing;scroll-behavior:auto}
 .strip img{-webkit-user-drag:none;pointer-events:none}
 .vid .badge{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(6,30,40,.72);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;pointer-events:none}
 .vid .badge svg{width:14px;height:14px;fill:currentColor}
 .vid .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:2;pointer-events:none}
 .vid .bar i{display:block;height:100%;width:0;background:var(--float)}
-/* 影片：大人、孩子穿插，四支同高；手機左右滑 */
-.reels{margin:30px auto 0;max-width:min(1240px,100vw - 200px);display:flex;gap:14px}
-.reels figure{flex:9 1 0;min-width:0}
-.reels .wide{flex-grow:20}
-.scr{position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:var(--d5);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+/* 影片：大人、孩子穿插，一列左右滑；右上開音樂、右下放大 */
+.r-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.r-nav{display:flex;gap:10px}
+.r-nav button{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid rgba(244,250,251,.5);border-radius:50%;background:none;color:var(--foam);cursor:pointer;transition:background .2s,opacity .2s}
+.r-nav button:hover{background:rgba(244,250,251,.14)}
+.r-nav button:disabled{opacity:.3;cursor:default}
+.r-prev .icon{transform:scaleX(-1)}
+.reels figure{flex:none}
+.scr{position:relative;height:clamp(400px,34vw,460px);aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:var(--d5);box-shadow:0 10px 18px rgba(0,0,0,.26)}
 .wide .scr{aspect-ratio:5/4}
-.reels video{width:100%;height:100%;object-fit:cover}
-.reels figcaption{margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--mist)}
-.reels figcaption b{display:block;font-size:17px;color:var(--foam)}
+.reels video{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.big{position:absolute;right:8px;bottom:14px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(6,30,40,.72);color:#fff;cursor:pointer;transition:background .2s}
+.big:hover{background:var(--d6)}
+.big .icon{width:20px;height:20px}
+.vz video{display:block;max-width:calc(100vw - 160px);max-height:94dvh;width:auto;height:94dvh;object-fit:contain;border-radius:8px;background:#04141b}
+.zoom.vz .z-prev{left:18px}.zoom.vz .z-next{right:18px}
 .snd{position:absolute;right:8px;top:8px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(6,30,40,.72);background-clip:padding-box;color:#fff;cursor:pointer;transition:background .2s}
 .snd:hover{background:var(--d6)}
 .snd[aria-pressed="true"]{background:var(--float);color:var(--ink)}
 .snd .icon{width:22px;height:22px}
-@media (max-width:1240px){
-  .reels{max-width:none;overflow-x:auto;padding:4px var(--padr) 18px var(--pad);scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:thin;scrollbar-color:var(--float) transparent}
-  .reels figure{flex:none;width:242px;scroll-snap-align:start}
-  .reels .wide{width:min(78vw,538px)}
-  .reels .scr{aspect-ratio:auto;height:430px}
+@media (max-width:760px){
+  .r-nav{display:none}
+  .scr{height:430px}
+  .wide .scr{aspect-ratio:auto;width:min(78vw,538px)}
 }
+@media (max-width:640px){.vz video{width:100vw;max-width:100vw;height:auto;max-height:calc(100dvh - 150px);border-radius:0}.zoom.vz .z-prev{left:calc(50% - 60px)}.zoom.vz .z-next{right:calc(50% - 60px)}}
 /* 照片牆：每欄一長一短交錯，底部對齊 */
 .wall{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .wall>div{display:grid;gap:14px;align-content:start}
@@ -339,7 +359,7 @@ footer .wrap{display:grid;gap:14px}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">妃妃老師<span>水域課程</span></a>
-    <nav class="switch" aria-label="切換課程"><a href="index.html">呼吸</a><a href="water.html" aria-current="page">水域</a></nav>
+    <nav class="switch" aria-label="切換課程"><a href="/">呼吸</a><a href="water.html" aria-current="page">水域</a></nav>
     <nav class="links" id="toc" aria-label="頁面段落">
       <a href="#adult">大人的課</a>
       <a href="#kids">孩子的課</a>
@@ -378,7 +398,7 @@ footer .wrap{display:grid;gap:14px}
         </div>
       </div>
       <figure class="window">
-        <img src="images/water/p17.jpg" alt="穿紫色魚尾的小女孩趴在水下平台，戴著粉紅面鏡看向鏡頭" width="788" height="1400" fetchpriority="high" style="object-position:50% 80%">
+        <img src="images/water/p17.webp" alt="穿紫色魚尾的小女孩趴在水下平台，戴著粉紅面鏡看向鏡頭" width="788" height="1400" fetchpriority="high" style="object-position:50% 80%">
       </figure>
     </div>
   </section>
@@ -400,7 +420,7 @@ footer .wrap{display:grid;gap:14px}
       </div>
       <div class="bridge">
         <p>陸上的呼吸想先打好底？</p>
-        <a class="ghost" href="index.html">看呼吸精緻專班<svg class="icon"><use href="#arrow"/></svg></a>
+        <a class="ghost" href="/">看呼吸精緻專班<svg class="icon"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -413,7 +433,7 @@ footer .wrap{display:grid;gap:14px}
       <a class="ghost to-kids" href="#kids-courses">幫孩子找課？看孩子的課<svg class="icon"><use href="#down"/></svg></a>
       <div class="lanes">
         <article class="lane">
-          <div class="ph"><img src="images/water/course-trial.jpg" alt="穿深藍魚尾的學員在灑進陽光的深水池裡，雙手前伸游動" width="960" height="1702" loading="lazy" style="object-position:50% 79%"><span class="no" aria-hidden="true">1</span></div>
+          <div class="ph"><img src="images/water/course-trial.webp" alt="穿深藍魚尾的學員在灑進陽光的深水池裡，雙手前伸游動" width="960" height="1702" loading="lazy" style="object-position:50% 79%"><span class="no" aria-hidden="true">1</span></div>
           <div class="tx">
             <h3>美人魚潛水體驗課<small>第一次穿上魚尾</small></h3>
             <span class="time"><b>2</b>小時</span>
@@ -472,7 +492,7 @@ footer .wrap{display:grid;gap:14px}
       <p class="k-sub">3 歲以上的小小孩都能上。兩門課填同一份課前評估，體驗類型選「兒童水感／兒童人魚」，妃妃了解孩子的水性後再幫你安排。</p>
       <div class="lanes">
         <article class="lane">
-          <div class="ph"><img src="images/water/course-kids-sense.jpg" alt="穿桃紅防寒衣和黃色蛙鞋的孩子，在泳池水面下往前滑行" width="1280" height="720" loading="lazy"></div>
+          <div class="ph"><img src="images/water/course-kids-sense.webp" alt="穿桃紅防寒衣和黃色蛙鞋的孩子，在泳池水面下往前滑行" width="1280" height="720" loading="lazy"></div>
           <div class="tx">
             <h3>兒童水感<small>先學會信任浮力</small></h3>
             <span class="time"><b>3</b>歲以上</span>
@@ -484,7 +504,7 @@ footer .wrap{display:grid;gap:14px}
           </div>
         </article>
         <article class="lane tall">
-          <div class="ph"><img src="images/water/course-kids.jpg" alt="穿紫色魚尾的小女孩趴在池底，雙手托著臉看向鏡頭" width="962" height="1704" loading="lazy" style="object-position:50% 100%"></div>
+          <div class="ph"><img src="images/water/course-kids.webp" alt="穿紫色魚尾的小女孩趴在池底，雙手托著臉看向鏡頭" width="962" height="1704" loading="lazy" style="object-position:50% 100%"></div>
           <div class="tx">
             <h3>兒童美人魚<small>孩子的第一條魚尾</small></h3>
             <span class="time"><b>3</b>歲以上</span>
@@ -503,13 +523,17 @@ footer .wrap{display:grid;gap:14px}
   <section class="sec album grad dark" id="album" data-depth="5M">
     <div class="wrap">
       <div class="depth" aria-hidden="true"><b>5<small>M</small></b><i></i></div>
-      <h2>水裡的樣子</h2>
+      <div class="r-head"><h2>水裡的樣子</h2><div class="r-nav"><button type="button" class="r-prev" aria-label="往前看影片"><svg class="icon"><use href="#arrow"/></svg></button><button type="button" class="r-next" aria-label="往後看影片"><svg class="icon"><use href="#arrow"/></svg></button></div></div>
     </div>
-    <div class="reels" role="group" tabindex="0" aria-label="水下影片，窄螢幕可左右滑動">
-      <figure class="vid wide"><div class="scr"><video src="images/water/tail-swim-music.mp4" poster="images/water/tail-swim.jpg" muted loop playsinline preload="none" aria-label="穿粉紅魚尾的學員在泳池水下游動"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button></div><figcaption><b>大人</b>粉紅魚尾游動</figcaption></figure>
-      <figure class="vid"><div class="scr"><video src="images/water/kids-mermaid.mp4" poster="images/water/kids-mermaid.jpg" muted loop playsinline preload="none" aria-label="穿彩色魚尾的孩子在泳池底張開雙手"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button></div><figcaption><b>孩子</b>穿著魚尾在池底伸展</figcaption></figure>
-      <figure class="vid"><div class="scr"><video src="images/water/merman.mp4" poster="images/water/merman.jpg" muted loop playsinline preload="none" aria-label="穿黑白魚尾的男生在深水池伸展、游動"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button></div><figcaption><b>大人</b>男生也能當美人魚</figcaption></figure>
-      <figure class="vid"><div class="scr"><video src="images/water/kids-sea-music.mp4" poster="images/water/kids-sea.jpg" muted loop playsinline preload="none" aria-label="小女孩在海裡抓著潛水繩下潛"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button></div><figcaption><b>孩子</b>在海裡沿著繩子下潛</figcaption></figure>
+    <div class="reels strip" role="group" tabindex="0" aria-label="水下影片，可左右滑動，可放大">
+      <figure class="vid wide"><div class="scr"><video src="images/water/tail-swim-music.mp4" poster="images/water/tail-swim.jpg" muted loop playsinline preload="none" aria-label="穿粉紅魚尾的學員在泳池水下游動"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button><button type="button" class="big" aria-label="放大影片" title="放大影片"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button></div></figure>
+      <figure class="vid"><div class="scr"><video src="images/water/kids-turtle.mp4" poster="images/water/kids-turtle.jpg" muted loop playsinline preload="none" aria-label="孩子們在海裡下潛，看見海龜和小丑魚"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button><button type="button" class="big" aria-label="放大影片" title="放大影片"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button></div></figure>
+      <figure class="vid"><div class="scr"><video src="images/water/merman.mp4" poster="images/water/merman.jpg" muted loop playsinline preload="none" aria-label="穿黑白魚尾的男生在深水池伸展、游動"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button><button type="button" class="big" aria-label="放大影片" title="放大影片"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button></div></figure>
+      <figure class="vid"><div class="scr"><video src="images/water/kids-play.mp4" poster="images/water/kids-play.jpg" muted loop playsinline preload="none" aria-label="孩子們在泳池底揮手、擺姿勢"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button><button type="button" class="big" aria-label="放大影片" title="放大影片"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button></div></figure>
+      <figure class="vid wide"><div class="scr"><video src="images/water/adults-swim.mp4" poster="images/water/adults-swim.jpg" muted loop playsinline preload="none" aria-label="幾位學員穿魚尾和蛙鞋一起在泳池水下游動"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button><button type="button" class="big" aria-label="放大影片" title="放大影片"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button></div></figure>
+      <figure class="vid"><div class="scr"><video src="images/water/kids-with-fifi.mp4" poster="images/water/kids-with-fifi.jpg" muted loop playsinline preload="none" aria-label="妃妃老師在水下陪著穿魚尾的孩子"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button><button type="button" class="big" aria-label="放大影片" title="放大影片"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button></div></figure>
+      <figure class="vid wide"><div class="scr"><video src="images/water/kids-fins.mp4" poster="images/water/kids-fins.jpg" muted loop playsinline preload="none" aria-label="穿桃紅防寒衣和黃色蛙鞋的孩子在泳池裡下潛"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button><button type="button" class="big" aria-label="放大影片" title="放大影片"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button></div></figure>
+      <figure class="vid"><div class="scr"><video src="images/water/kids-sea-music.mp4" poster="images/water/kids-sea.jpg" muted loop playsinline preload="none" aria-label="小女孩在海裡抓著潛水繩下潛"></video><button type="button" class="snd" aria-pressed="false" aria-label="音樂" title="開音樂"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg></button><button type="button" class="big" aria-label="放大影片" title="放大影片"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button></div></figure>
     </div>
     <div class="wrap">
       <h3 class="v-title">水下照片</h3>
@@ -597,7 +621,7 @@ footer .wrap{display:grid;gap:14px}
   <div class="wrap">
     <div class="f-brand">妃妃老師的水域課程</div>
     <div class="f-links">
-      <a href="index.html">呼吸精緻專班</a>
+      <a href="/">呼吸精緻專班</a>
       <a href="https://www.instagram.com/fifi.tensegrity" target="_blank" rel="noopener">水域 IG @fifi.tensegrity</a>
       <a href="https://www.instagram.com/fifi_yogamomy_tw" target="_blank" rel="noopener">呼吸 IG @fifi_yogamomy_tw</a>
     </div>
@@ -607,6 +631,7 @@ footer .wrap{display:grid;gap:14px}
 </footer>
 
 <dialog class="zoom" aria-label="放大的圖片"><img alt=""><span class="z-n" aria-live="polite"></span><button type="button" class="z-prev" aria-label="上一張"><svg class="icon"><use href="#arrow"/></svg></button><button type="button" class="z-next" aria-label="下一張"><svg class="icon"><use href="#arrow"/></svg></button><button type="button" class="z-x" aria-label="關閉">×</button></dialog>
+<dialog class="zoom vz" aria-label="放大的影片"><video controls loop playsinline></video><span class="z-n" aria-live="polite"></span><button type="button" class="z-prev" aria-label="上一支"><svg class="icon"><use href="#arrow"/></svg></button><button type="button" class="z-next" aria-label="下一支"><svg class="icon"><use href="#arrow"/></svg></button><button type="button" class="z-x" aria-label="關閉">×</button></dialog>
 
 <script>
 // 水深尺：目前所在段落的深度亮起；進入深水段落後尺改成淺色
@@ -678,14 +703,46 @@ document.querySelectorAll('.strip').forEach(function(s){
   dlg.addEventListener('touchend',function(){if(!drag)return;swiped=true;setTimeout(function(){swiped=false;},350);if(dx<-50)show(at+1);else if(dx>50)show(at-1);});
   dlg.addEventListener('click',function(){if(swiped)return;dlg.close();});
 })();
+// 影片列：桌機左右按鈕；放大看可以換支，關掉後原本那列繼續播
+(function(){
+  var r=document.querySelector('.reels'),p=document.querySelector('.r-prev'),n=document.querySelector('.r-next');
+  function go(d){r.scrollBy({left:d*r.clientWidth*.6,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  function st(){p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-4;}
+  p.addEventListener('click',function(){go(-1);});n.addEventListener('click',function(){go(1);});
+  r.addEventListener('scroll',st,{passive:true});window.addEventListener('resize',st);st();
+  var dlg=document.querySelector('.vz');if(!dlg.showModal)return;
+  var vs=[].slice.call(r.querySelectorAll('video')),z=dlg.querySelector('video'),zp=dlg.querySelector('.z-prev'),zn=dlg.querySelector('.z-next'),at=0;
+  function show(i){
+    at=Math.max(0,Math.min(vs.length-1,i));var v=vs[at];
+    z.poster=v.poster;z.src=v.currentSrc||v.src;z.setAttribute('aria-label',v.getAttribute('aria-label'));
+    dlg.querySelector('.z-n').textContent=(at+1)+' / '+vs.length;zp.disabled=at===0;zn.disabled=at===vs.length-1;
+    var q=z.play();if(q&&q.catch)q.catch(function(){});
+  }
+  r.addEventListener('click',function(e){
+    var v=e.target.closest('.big')?e.target.closest('.scr').querySelector('video'):e.target.tagName==='VIDEO'&&!e.target.controls?e.target:null;
+    if(!v)return;
+    z.muted=v.muted;dlg.showModal();
+    document.querySelectorAll('main video').forEach(function(o){o.pause();if(!o.muted)sound(o,false);});
+    show(vs.indexOf(v));
+  });
+  zp.addEventListener('click',function(){show(at-1);});zn.addEventListener('click',function(){show(at+1);});
+  dlg.querySelector('.z-x').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  dlg.addEventListener('close',function(){
+    z.pause();z.removeAttribute('src');z.load();
+    document.querySelectorAll('main video').forEach(function(o){if(o._seen){var q=o.play();if(q&&q.catch)q.catch(function(){});}});
+  });
+})();
 // 影片：看得到才播放，離開畫面就暫停；減少動態時不自動播放
 (function(){
-  var vids=document.querySelectorAll('video');
+  var vids=document.querySelectorAll('main video');
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
     vids.forEach(function(v){v.controls=true;});return;
   }
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     var v=e.target;
+    v._seen=e.isIntersecting;
+    if(document.querySelector('.vz[open]'))return;
     if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}
     else{v.pause();if(!v.muted)sound(v,false);}
   });},{threshold:.4});
