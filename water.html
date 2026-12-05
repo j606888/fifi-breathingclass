@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://fifi-breathing-system.com/water">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:site_name" content="妃妃老師">
+<meta property="og:site_name" content="FBS">
 <meta property="og:url" content="https://fifi-breathing-system.com/water">
-<meta property="og:title" content="妃妃老師的水域課程｜美人魚與水感課">
+<meta property="og:title" content="FBS｜水感課、美人魚體驗、PADI 美人魚證照班">
 <meta property="og:description" content="美人魚體驗、水感課、PADI 美人魚證照、兒童水感與兒童美人魚。安定，永遠在技巧之前。">
 <meta property="og:image" content="https://fifi-breathing-system.com/images/og-water.jpg">
 <meta property="og:image:width" content="1200">
@@ -345,6 +345,17 @@ footer .wrap{display:grid;gap:14px}
   .qa details p{padding-right:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* 呼吸課照片用呼吸頁的拱形，暖色邊框，疊在水下照片左下角 */
+.window{overflow:visible}
+.land{position:absolute;left:-7%;bottom:-6%;width:36%;z-index:3;display:block;text-decoration:none}
+.land .o{display:block;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;border:6px solid #F8F0E2;box-shadow:0 0 0 2px #CC9E4C,0 18px 30px -14px rgba(68,44,27,.55)}
+.land img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;transition:transform .5s var(--ease)}
+.land:hover img{transform:scale(1.06)}
+.land .tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:4px;padding:4px 10px 4px 12px;border-radius:999px;background:#964619;color:#FFFBF4;font-size:12.5px;font-weight:700;letter-spacing:.06em;box-shadow:0 6px 14px -6px rgba(68,44,27,.6)}
+.land .tag .icon{width:14px;height:14px}
+@media (min-width:901px){.land{bottom:5%;width:32%}}
+@media (max-width:900px){.land{left:-8px;width:38%}.hero{padding-bottom:84px}}
 </style>
 </head>
 <body>
@@ -399,6 +410,7 @@ footer .wrap{display:grid;gap:14px}
       </div>
       <figure class="window">
         <img src="images/water/p17.webp" alt="穿紫色魚尾的小女孩趴在水下平台，戴著粉紅面鏡看向鏡頭" width="788" height="1400" fetchpriority="high" style="object-position:50% 80%">
+        <a class="land" href="/breathe"><span class="o"><img src="images/class-practice.webp" alt="" width="1100" height="825"></span><span class="tag">妃妃也教呼吸<svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </figure>
     </div>
   </section>

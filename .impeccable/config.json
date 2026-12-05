@@ -65,6 +65,15 @@
         ],
         "createdAt": "2026-12-02T10:14:05.267Z",
         "reason": "static false positive: the <dialog class=zoom> img gets its src from JS when a feedback thumbnail is opened (verified: opens with image, 2/2 navigation works)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "proposals/hero-crossover.html"
+        ],
+        "createdAt": "2026-12-05T06:54:32.294Z",
+        "reason": "Claude: internal proposal comparison page, not a shipped surface; neutral backdrop for embedded page previews"
       }
     ]
   }

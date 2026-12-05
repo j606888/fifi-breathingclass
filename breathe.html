@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://fifi-breathing-system.com/breathe">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:site_name" content="妃妃老師">
+<meta property="og:site_name" content="FBS">
 <meta property="og:url" content="https://fifi-breathing-system.com/breathe">
-<meta property="og:title" content="妃妃老師的呼吸精緻專班">
+<meta property="og:title" content="FBS｜呼吸實體專班">
 <meta property="og:description" content="實體精緻小班，循序引導、逐一確認。報名前可以先看免費分享課。">
 <meta property="og:image" content="https://fifi-breathing-system.com/images/og-breath.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=Noto+Sans+TC:wght@400..700&family=Noto+Serif+TC:wght@500..900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","@id":"https://fifi-breathing-system.com/#website","url":"https://fifi-breathing-system.com/","name":"妃妃老師","inLanguage":"zh-Hant-TW","publisher":{"@id":"https://fifi-breathing-system.com/#fifi"}},
+ {"@type":"WebSite","@id":"https://fifi-breathing-system.com/#website","url":"https://fifi-breathing-system.com/","name":"FBS","alternateName":["Fifi Breathing System","妃妃老師"],"inLanguage":"zh-Hant-TW","publisher":{"@id":"https://fifi-breathing-system.com/#fifi"}},
  {"@type":"Person","@id":"https://fifi-breathing-system.com/#fifi","name":"妃妃老師","url":"https://fifi-breathing-system.com/","image":"https://fifi-breathing-system.com/images/teacher-feifei.jpg","knowsAbout":["體態呼吸","筋膜調整","人魚／水感控制教學"],"sameAs":["https://www.instagram.com/fifi_yogamomy_tw","https://www.instagram.com/fifi.tensegrity"]}
 ]}
 </script>
@@ -108,8 +108,13 @@ section{scroll-margin-top:76px}
 .stage .blob{position:absolute;left:-12%;bottom:4%;width:54%;aspect-ratio:1;border-radius:50%;background:var(--rose)}
 .arch{position:absolute;inset:0 6% 7% 8%;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 30px 50px -28px rgba(68,44,27,.45)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
-.round{position:absolute;left:-7%;bottom:0;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:7px solid var(--ground);box-shadow:0 18px 30px -18px rgba(68,44,27,.5)}
-.round img{width:100%;height:100%;object-fit:cover;object-position:48% 40%;transform:scale(1.5)}
+/* 左下角的舷窗：妃妃本人在水下，水藍邊框代表「另一邊」，點了切到水域頁 */
+.round{position:absolute;left:-7%;bottom:0;width:44%;z-index:2;display:block;text-decoration:none}
+.round .o{display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;border:7px solid #EAF4F5;box-shadow:0 0 0 2px #19697B,0 18px 30px -16px rgba(12,60,77,.6)}
+.round img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.35);transform-origin:50% 28%;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.round:hover img{transform:scale(1.45)}
+.round .tag{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:4px;padding:4px 10px 4px 12px;border-radius:999px;background:#135A6D;color:#F4FAFB;font-size:12.5px;font-weight:700;letter-spacing:.06em;box-shadow:0 6px 14px -6px rgba(12,60,77,.6)}
+.round .tag .icon{width:14px;height:14px}
 .breath{position:absolute;right:-16%;bottom:10%;width:40%;aspect-ratio:1;display:grid;place-items:center}
 .breath i{position:absolute;border-radius:50%}
 /* 由外到內：兩層柔邊光暈、一層實色暈、吸氣時往外散的細線、進度軌道與小點、中心 */
@@ -489,7 +494,7 @@ footer .disc{max-width:44em;margin:0 auto 1em;font-size:13px;line-height:1.75}
       <div class="stage">
         <div class="sun"></div><div class="blob"></div>
         <figure class="arch"><img src="images/class-practice.webp" fetchpriority="high" alt="妃妃老師在課堂上逐一調整學員的動作" width="1100" height="825"></figure>
-        <figure class="round"><img src="images/class-group.webp" alt="妃妃老師與學員課後合照" width="1400" height="788"></figure>
+        <a class="round" href="/water"><span class="o"><img src="images/water/p16.jpg" alt="妃妃老師在泳池水下比愛心" width="790" height="1400"></span><span class="tag">妃妃也教美人魚<svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <div class="breath" aria-hidden="true"><i class="h3"></i><i class="h2"></i><i class="h1"></i><i class="rip"></i><i class="orb"></i><i class="core"></i><div class="word"><b>吸氣</b><b>吐氣</b></div><small>跟著圓圈，慢慢呼吸一次</small></div>
       </div>
     </div>
