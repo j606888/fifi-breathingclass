@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/", "destination": "/breathe", "permanent": true },
+    { "source": "/index", "destination": "/breathe", "permanent": true }
+  ]
+}
